@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0e0e0e;
+            color: white;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .container { max-width: 400px; margin: auto; }
+        .header { border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 20px; }
+        
+        .price-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        button {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .buy-btn { background-color: #0088cc; color: white; }
+        .bulk-btn { background-color: #444; color: white; margin-left: 5px; }
+
+        /* THIS IS THE GREEN BUTTON YOU WANTED */
+        .back-store-btn {
+            background-color: #28a745 !important; /* Vivid Green */
+            color: white;
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            margin-top: 20px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h3>🛒 PRODUCT SELECTION</h3>
+        </div>
+
+        <div class="price-card">
+            <span>🔥 DRIP CLIENT (NR)</span>
+            <div>
+                <button class="buy-btn" onclick="sendBuy('dripnr')">BUY</button>
+                <button class="bulk-btn" onclick="sendBulk('dripnr')">BULK</button>
+            </div>
+        </div>
+
+        <button class="back-store-btn" onclick="closeApp()">« Back To Store</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Make it full screen
+
+        function sendBuy(panel) {
+            tg.sendData("buy_" + panel); // Sends info back to Python
+        }
+
+        function sendBulk(panel) {
+            tg.sendData("bulk_" + panel);
+        }
+
+        function closeApp() {
+            tg.close();
+        }
+    </script>
+</body>
+</html>
